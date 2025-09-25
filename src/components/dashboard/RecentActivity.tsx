@@ -1,6 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { 
   MapPin, 
   Users, 
@@ -9,54 +7,8 @@ import {
   CheckCircle,
   Clock
 } from "lucide-react";
-
-const activities = [
-  {
-    id: 1,
-    type: "booking",
-    title: "New group booking",
-    description: "25 tourists booked Kaziranga Safari",
-    time: "2 minutes ago",
-    icon: Calendar,
-    status: "success"
-  },
-  {
-    id: 2,
-    type: "alert",
-    title: "Weather alert",
-    description: "Heavy rainfall warning in Cherrapunji area",
-    time: "15 minutes ago",
-    icon: AlertTriangle,
-    status: "warning"
-  },
-  {
-    id: 3,
-    type: "location",
-    title: "New location added",
-    description: "Mawlynnong Village now being monitored",
-    time: "32 minutes ago",
-    icon: MapPin,
-    status: "info"
-  },
-  {
-    id: 4,
-    type: "tourists",
-    title: "Tourist group arrived",
-    description: "45 tourists checked in at Shillong",
-    time: "1 hour ago",
-    icon: Users,
-    status: "success"
-  },
-  {
-    id: 5,
-    type: "safety",
-    title: "Safety check completed",
-    description: "All tourists in Tawang confirmed safe",
-    time: "2 hours ago",
-    icon: CheckCircle,
-    status: "success"
-  }
-];
+import { activities as activitiesData } from "@/data";
+import { useEffect, useState } from "react";
 
 const getStatusColor = (status: string) => {
   switch (status) {
@@ -72,6 +24,13 @@ const getStatusColor = (status: string) => {
 };
 
 export const RecentActivity = () => {
+  const [activities, setActivities] = useState<typeof activitiesData>([]);
+
+  useEffect(() => {
+    // In a real application, you would fetch this data from an API
+    setActivities(activitiesData);
+  }, []);
+
   return (
     <Card className="h-fit">
       <CardHeader>

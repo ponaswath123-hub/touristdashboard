@@ -2,6 +2,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { StatsOverview } from "@/components/dashboard/StatsOverview";
 import { MapView } from "@/components/dashboard/MapView";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
+import { QuickActions } from "@/components/dashboard/QuickActions";
 
 const Index = () => {
   return (
@@ -14,6 +15,9 @@ const Index = () => {
             Monitor and protect tourists across Northeast India with real-time tracking and alerts.
           </p>
         </div>
+
+        {/* Quick Actions */}
+        <QuickActions />
 
         {/* Stats Overview */}
         <StatsOverview />

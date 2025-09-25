@@ -10,59 +10,17 @@ import {
   ArrowUpRight,
   ArrowDownRight
 } from "lucide-react";
-
-const stats = [
-  {
-    title: "Active Tourists",
-    value: "2,847",
-    change: "+12.5%",
-    changeType: "positive" as const,
-    icon: Users,
-    description: "Currently in Northeast India"
-  },
-  {
-    title: "Monitored Locations",
-    value: "156",
-    change: "+3",
-    changeType: "positive" as const,
-    icon: MapPin,
-    description: "Tourist destinations tracked"
-  },
-  {
-    title: "Today's Bookings",
-    value: "89",
-    change: "+18.2%",
-    changeType: "positive" as const,
-    icon: Calendar,
-    description: "New reservations today"
-  },
-  {
-    title: "Safety Score",
-    value: "94.8%",
-    change: "-0.2%",
-    changeType: "negative" as const,
-    icon: Shield,
-    description: "Overall safety rating"
-  },
-  {
-    title: "Active Alerts",
-    value: "3",
-    change: "-2",
-    changeType: "positive" as const,
-    icon: AlertTriangle,
-    description: "Requiring attention"
-  },
-  {
-    title: "Revenue Today",
-    value: "₹1.2M",
-    change: "+25.4%",
-    changeType: "positive" as const,
-    icon: TrendingUp,
-    description: "Tourism revenue generated"
-  }
-];
+import { stats as statsData } from "@/data";
+import { useEffect, useState } from "react";
 
 export const StatsOverview = () => {
+  const [stats, setStats] = useState<typeof statsData>([]);
+
+  useEffect(() => {
+    // In a real application, you would fetch this data from an API
+    setStats(statsData);
+  }, []);
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {stats.map((stat, index) => {
